@@ -1,0 +1,34 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "db/queries/urls.sql"
+    schema: "db/migrations/"
+    gen:
+      go:
+        package: "infra"
+        out: "internal/url/infra"
+        sql_package: "pgx/v5"
+        emit_json_tags: false
+        emit_interface: false
+        overrides:
+          - db_type: "uuid"
+            go_type: "string"
+
+  - engine: "postgresql"
+    queries:
+      - "db/queries/url_schedule.sql"
+      - "db/queries/ping_results.sql"
+      - "db/queries/alerts.sql"
+      - "db/queries/monitor_urls.sql"
+    schema: "db/migrations/"
+    gen:
+      go:
+        package: "infra"
+        out: "internal/monitor/infra"
+        sql_package: "pgx/v5"
+        emit_json_tags: false
+        emit_interface: false
+        overrides:
+          - db_type: "uuid"
+            go_type: "string"
+

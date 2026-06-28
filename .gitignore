@@ -1,0 +1,26 @@
+# Go
+bin/
+*.exe
+*.test
+*.out
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# DB / migrations temp
+*.dump
+
+# Next.js
+web/.next/
+web/node_modules/
+web/.env*.local
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
